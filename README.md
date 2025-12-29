@@ -2,17 +2,53 @@
 
 FitFlow, Next.js 14 App Router, TypeScript, Tailwind CSS ve Supabase kullanılarak geliştirilmiş bir spor salonu yönetim web uygulamasıdır.
 
-## 🚀 Kurulum
+## 📥 Projeyi İndirme ve Kurulum
 
-### 1. Bağımlılıkları Yükle
+### Arkadaşlarınız için Adım Adım Talimatlar:
+
+#### 1. Projeyi GitHub'dan İndirin
+
+**Seçenek A: Git ile klonlama (Önerilen)**
+```bash
+git clone https://github.com/ozturkceyda/fitflow.git
+cd fitflow
+```
+
+**Seçenek B: ZIP olarak indirme**
+1. https://github.com/ozturkceyda/fitflow adresine gidin
+2. Yeşil "Code" butonuna tıklayın
+3. "Download ZIP" seçeneğini seçin
+4. ZIP dosyasını açın ve klasöre çıkarın
+5. Terminal/Command Prompt'u açın ve klasöre gidin:
+   ```bash
+   cd fitflow
+   ```
+
+#### 2. Bağımlılıkları Yükleyin
+
+Proje klasörüne girdikten sonra:
 
 ```bash
 npm install
 ```
 
-### 2. Environment Variables
+Bu işlem birkaç dakika sürebilir. Tüm gerekli paketler yüklenecektir.
+
+#### 3. Environment Variables (Gerekli Ayarlar)
 
 Proje kök dizininde `.env.local` dosyası oluşturun ve aşağıdaki değişkenleri ekleyin:
+
+**Windows'ta:**
+- Klasörde sağ tıklayın → "Yeni" → "Metin Belgesi"
+- Dosya adını `.env.local` olarak değiştirin (başındaki nokta önemli!)
+- İçine aşağıdakileri yazın:
+
+**Mac/Linux'ta:**
+```bash
+touch .env.local
+```
+
+Sonra dosyayı bir metin editörü ile açın ve aşağıdakileri ekleyin:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL="your-supabase-url"
@@ -20,7 +56,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY="your-supabase-anon-key"
 SUPABASE_SERVICE_ROLE_KEY="your-supabase-service-role-key"
 ```
 
-**Önemli:** `.env.local` dosyasını manuel olarak oluşturmanız gerekiyor. Supabase projenizden değerleri alıp bu dosyaya ekleyin.
+**⚠️ ÖNEMLİ:** Bu değerleri proje sahibinden (Ceyda) almanız gerekiyor. Bu bilgiler güvenlik nedeniyle GitHub'a yüklenmez.
 
 **Supabase Key'lerini Nereden Bulurum?**
 1. Supabase Dashboard → Projenizi seçin
@@ -31,13 +67,43 @@ SUPABASE_SERVICE_ROLE_KEY="your-supabase-service-role-key"
 
 **Uyarı:** `SUPABASE_SERVICE_ROLE_KEY` çok hassastır ve sadece server-side API route'larda kullanılmalıdır. Bu key'i asla client-side kodda veya tarayıcıda kullanmayın!
 
-### 3. Development Server'ı Başlat
+#### 4. Development Server'ı Başlatın
 
 ```bash
 npm run dev
 ```
 
-Uygulama [http://localhost:3000](http://localhost:3000) adresinde çalışacaktır.
+Başarılı olduğunda şu mesajı göreceksiniz:
+```
+✓ Ready in X seconds
+○ Local:        http://localhost:3000
+```
+
+Tarayıcınızda [http://localhost:3000](http://localhost:3000) adresine gidin.
+
+## 🔄 Güncellemeleri Almak
+
+Proje güncellendiğinde, güncel versiyonu almak için:
+
+```bash
+git pull origin main
+npm install  # Yeni paketler varsa
+```
+
+## 🆘 Sorun Giderme
+
+### "npm: command not found" hatası alıyorsanız:
+- Node.js yüklü değil. https://nodejs.org/ adresinden indirip yükleyin (LTS versiyonu önerilir)
+
+### "Port 3000 already in use" hatası:
+- Başka bir uygulama 3000 portunu kullanıyor. Farklı bir port kullanmak için:
+  ```bash
+  npm run dev -- -p 3001
+  ```
+
+### Environment variables hatası:
+- `.env.local` dosyasının proje kök dizininde olduğundan emin olun
+- Dosya adının tam olarak `.env.local` olduğundan emin olun (başında nokta var!)
 
 ## 📁 Proje Yapısı
 
